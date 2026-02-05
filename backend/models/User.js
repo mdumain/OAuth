@@ -138,11 +138,55 @@ async function createUserFromDiscord(db, { discordId, email, name, picture }) {
 }
 
 
+// Mettre à jour un utilisateur
+async function updateUser(db, userId, updateData) {
+  const result = await db.collection('users').findOneAndUpdate(
+    { _id: new ObjectId(userId) },
+    { $set: updateData },
+    { returnDocument: 'after' }
+  );
+  return result; // Retourne le document mis à jour (ou null si non trouvé)
+}
+
+// Mettre à jour le highscore (seulement si le nouveau score est meilleur)
+async function updateHighscore(db, userId, score) {
+  // Convertir score en entier
+  const intScore = parseInt(score, 10);
+  if (isNaN(intScore)) return null;
+
+  const result = await db.collection('users').findOneAndUpdate(
+    {
+      _id: new ObjectId(userId),
+      // Mettre à jour seulement si le highscore n'existe pas OU si le nouveau score est plus grand
+      $or: [
+        { highscore: { $exists: false } },
+        { highscore: { $lt: intScore } }
+      ]
+    },
+    { $set: { highscore: intScore } },
+    { returnDocument: 'after' }
+  );
+  return result;
+}
+
+// Obtenir le classement
+async function getLeaderboard(db, limit = 10) {
+  return await db.collection('users')
+    .find({ highscore: { $exists: true } })
+    .sort({ highscore: -1 }) // Décroissant
+    .limit(limit)
+    .project({ name: 1, picture: 1, highscore: 1 }) // Séléctionner seulement les champs nécessaires
+    .toArray();
+}
+
 module.exports = {
   findUserByEmail,
   findUserById,
   createUser,
   comparePassword,
+  updateUser,
+  updateHighscore,
+  getLeaderboard,
   findUserByGoogleId,
   createUserFromGoogle,
   findUserByGithubId,

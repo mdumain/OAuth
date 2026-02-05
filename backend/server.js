@@ -5,6 +5,7 @@ const cors = require('cors');
 const passport = require('./config/passport');
 
 const authRoutes = require('./routes/auth');
+const gameRoutes = require('./routes/game');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -39,6 +40,7 @@ client.connect()
 
 // Routes
 app.use('/api/auth', authRoutes);
+app.use('/api/game', gameRoutes);
 
 // Route de test
 app.get('/', (req, res) => {

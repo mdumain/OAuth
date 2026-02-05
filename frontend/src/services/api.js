@@ -70,6 +70,15 @@ export const authService = {
     return response.data;
   },
 
+  // Mettre à jour le profil
+  async updateProfile(data) {
+    const response = await api.put('/api/auth/profile', data);
+    if (response.data.user) {
+      localStorage.setItem('user', JSON.stringify(response.data.user));
+    }
+    return response.data;
+  },
+
   // Vérifier si l'utilisateur est connecté
   isAuthenticated() {
     return !!localStorage.getItem('accessToken');
@@ -79,6 +88,18 @@ export const authService = {
   getCurrentUser() {
     const userStr = localStorage.getItem('user');
     return userStr ? JSON.parse(userStr) : null;
+  }
+};
+
+// Service de jeu
+export const gameService = {
+  async submitScore(score) {
+    const response = await api.post('/api/game/score', { score });
+    return response.data;
+  },
+  async getLeaderboard() {
+    const response = await api.get('/api/game/leaderboard');
+    return response.data;
   }
 };
 

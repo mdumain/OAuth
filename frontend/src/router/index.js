@@ -4,6 +4,7 @@ import Register from '../views/Register.vue'
 import Login from '../views/Login.vue'
 import Home from '../views/Home.vue'
 import AuthCallback from '../views/AuthCallback.vue'
+import Game from '../views/Game.vue'
 
 const routes = [
   {
@@ -32,6 +33,12 @@ const routes = [
     path: '/home',
     name: 'Home',
     component: Home,
+    meta: { requiresAuth: true }
+  },
+  {
+    path: '/game',
+    name: 'Game',
+    component: Game,
     meta: { requiresAuth: true }
   }
 ]

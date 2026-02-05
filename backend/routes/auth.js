@@ -143,6 +143,40 @@ router.get('/profile', authenticateToken, async (req, res) => {
   }
 });
 
+// PUT /api/auth/profile - Mettre à jour le profil (protégé)
+router.put('/profile', authenticateToken, async (req, res) => {
+  try {
+    const { picture } = req.body;
+    const db = req.app.locals.db;
+    const { updateUser } = require('../models/User');
+
+    // Validation basique URL
+    if (picture && !picture.startsWith('http')) {
+      return res.status(400).json({
+        error: 'URL invalide',
+        message: "L'URL de l'image doit commencer par http ou https"
+      });
+    }
+
+    const updatedUser = await updateUser(db, req.user._id, { picture });
+
+    if (!updatedUser) {
+      return res.status(404).json({ error: 'Utilisateur non trouvé' });
+    }
+
+    res.json({
+      message: 'Profil mis à jour avec succès',
+      user: updatedUser
+    });
+  } catch (error) {
+    console.error('Erreur mise à jour profil:', error);
+    res.status(500).json({
+      error: 'Erreur serveur',
+      message: error.message
+    });
+  }
+});
+
 // GET /api/auth/users - Liste des utilisateurs (debug)
 router.get('/users', async (req, res) => {
   try {

@@ -5,11 +5,14 @@
       <div class="art-piece"></div>
       <div class="left-content">
         <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 1.5rem;">
-          Join the<br>Future.
+          Rejoignez<br>la démo.
         </h1>
         <p style="font-size: 1.25rem; color: #a1a1aa; max-width: 400px;">
-          Create an account to start your journey with us.
+          Créez un compte pour tester le flux d'authentification complet.
         </p>
+      </div>
+      <div style="z-index: 10; font-size: 0.875rem; color: #52525b; position: absolute; bottom: 4rem; left: 4rem;">
+        © 2026 Mathias Dumain. Tous droits réservés.
       </div>
     </div>
 

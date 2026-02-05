@@ -5,14 +5,14 @@
       <div class="art-piece"></div>
       <div class="left-content">
         <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 1.5rem;">
-          Secure.<br>Fast.<br>Modern.
+          Authentification<br>OAuth 2.0<br>& JWT.
         </h1>
         <p style="font-size: 1.25rem; color: #a1a1aa; max-width: 400px;">
-          Experience the next generation of authentication. Securely sign in to access your dashboard.
+          Démonstration technique d'une authentification sécurisée avec Vue.js et Express.
         </p>
       </div>
       <div style="z-index: 10; font-size: 0.875rem; color: #52525b;">
-        © 2026 OAuth Demo Inc.
+        © 2026 Mathias Dumain. Tous droits réservés.
       </div>
     </div>
 
