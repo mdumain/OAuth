@@ -1,98 +1,97 @@
 <template>
-  <div class="container">
-    <h1>🎓 Inscription</h1>
-
-    <div v-if="error" class="error">{{ error }}</div>
-    <div v-if="success" class="success">{{ success }}</div>
-
-    <form @submit.prevent="handleRegister">
-      <div class="form-group">
-        <label for="name">Nom complet</label>
-        <input
-          type="text"
-          id="name"
-          v-model="form.name"
-          placeholder="Jean Dupont"
-          required
-        />
+  <div class="split-screen">
+    <!-- Left Panel: Visual/Brand -->
+    <div class="left-panel">
+      <div class="art-piece"></div>
+      <div class="left-content">
+        <h1 style="font-size: 3.5rem; line-height: 1.1; margin-bottom: 1.5rem;">
+          Join the<br>Future.
+        </h1>
+        <p style="font-size: 1.25rem; color: #a1a1aa; max-width: 400px;">
+          Create an account to start your journey with us.
+        </p>
       </div>
-
-      <div class="form-group">
-        <label for="email">Email</label>
-        <input
-          type="email"
-          id="email"
-          v-model="form.email"
-          placeholder="jean.dupont@example.com"
-          required
-        />
-      </div>
-
-      <div class="form-group">
-        <label for="password">Mot de passe</label>
-        <input
-          type="password"
-          id="password"
-          v-model="form.password"
-          placeholder="Min 6 caractères"
-          required
-          minlength="6"
-        />
-      </div>
-
-      <button type="submit" :disabled="loading">
-        {{ loading ? 'Inscription...' : 'S\'inscrire' }}
-      </button>
-    </form>
-
-    <div class="link">
-      Déjà un compte ? <router-link to="/login">Se connecter</router-link>
     </div>
 
-    <div class="jwt-info">
-      <h3>💡 JWT Demo</h3>
-      <p>
-        ✅ Pas de session serveur<br>
-        ✅ Token stocké dans <code>localStorage</code><br>
-        ✅ MongoDB pour les utilisateurs uniquement
-      </p>
+    <!-- Right Panel: Form -->
+    <div class="right-panel">
+      <div class="fade-in">
+        <div style="margin-bottom: 3rem;">
+          <h2>Create Account</h2>
+          <p class="text-muted">Enter your details to register.</p>
+        </div>
+
+        <div v-if="error" class="error">{{ error }}</div>
+        <div v-if="success" class="success">{{ success }}</div>
+
+        <form @submit.prevent="handleRegister">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input
+              type="text"
+              id="name"
+              v-model="form.name"
+              placeholder="John Doe"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email address</label>
+            <input
+              type="email"
+              id="email"
+              v-model="form.email"
+              placeholder="name@company.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              v-model="form.password"
+              placeholder="Min 6 chars"
+              required
+              minlength="6"
+            />
+          </div>
+
+          <button type="submit" :disabled="loading" class="btn btn-primary btn-block">
+            {{ loading ? 'Creating account...' : 'Create account' }}
+          </button>
+        </form>
+
+        <p class="text-center mt-4 text-muted" style="font-size: 0.9rem;">
+          Already have an account? <router-link to="/login" class="link">Sign in</router-link>
+        </p>
+      </div>
     </div>
   </div>
 </template>
 
 <script>
+// Script logic unchanged regarding imports and data/methods
 import { authService } from '../services/api'
-
 export default {
   name: 'Register',
   data() {
     return {
-      form: {
-        name: '',
-        email: '',
-        password: ''
-      },
-      error: null,
-      success: null,
-      loading: false
+      form: { name: '', email: '', password: '' },
+      error: null, success: null, loading: false
     }
   },
   methods: {
     async handleRegister() {
-      this.error = null
-      this.success = null
-      this.loading = true
-
+      this.error = null; this.success = null; this.loading = true
       try {
         const response = await authService.register(this.form)
-        this.success = response.message
-
-        // Rediriger vers home après inscription réussie
-        setTimeout(() => {
-          this.$router.push('/home')
-        }, 1000)
+        this.success = 'Registration successful'
+        setTimeout(() => this.$router.push('/home'), 1000)
       } catch (err) {
-        this.error = err.response?.data?.message || 'Erreur lors de l\'inscription'
+        this.error = err.response?.data?.message || 'Registration failed'
       } finally {
         this.loading = false
       }
